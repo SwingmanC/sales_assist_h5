@@ -1,0 +1,65 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* rem 基准：移动端等比缩放，PC 端上限 60px（≈600px 等效宽度） */
+html {
+  font-size: calc(100vw / 10);
+}
+
+@media (min-width: 600px) {
+  html {
+    font-size: 60px;
+  }
+}
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1A1A1A;
+  background: #F5F7FA;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PC 端居中卡片容器 */
+#app {
+  min-height: 100vh;
+}
+
+@media (min-width: 600px) {
+  body {
+    background: #E8EBF0;
+  }
+  #app {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    background: #F5F7FA;
+  }
+
+  /* NavBar + TabBar 跟主内容区保持同宽 */
+  .van-nav-bar--fixed {
+    left: calc((100vw - 600px) / 2) !important;
+    right: auto !important;
+    width: 600px !important;
+  }
+
+  .van-tabbar {
+    left: calc((100vw - 600px) / 2) !important;
+    right: auto !important;
+    width: 600px !important;
+  }
+}
+
+:root {
+  --color-primary: #1A6FFF;
+  --color-warning: #F5A623;
+  --color-success: #00C48C;
+  --color-danger: #FF4D4F;
+  --color-bg: #F5F7FA;
+  --color-card: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #8C8C8C;
+}
